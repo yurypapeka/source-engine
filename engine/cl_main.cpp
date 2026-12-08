@@ -2408,7 +2408,11 @@ int CL_GetBackgroundLevelIndex( int nNumChapters )
 		iChapterIndex = 1;
 	}
 
-	if ( sv_unlockedchapters.GetInt() >= ( nNumChapters-1 ) )
+	// A random background only once the game is finished: the outro credits set
+	// sv_unlockedchapters to 15. The old check (>= nNumChapters-1) fired one or two
+	// chapters before the end, e.g. from White Forest on in Episode Two, so the menu
+	// showed a random earlier chapter instead of the one being played.
+	if ( sv_unlockedchapters.GetInt() >= MAX( nNumChapters, 15 ) )
 	{
 		RandomSeed( Plat_MSTime() );
 		g_iRandomChapterIndex = iChapterIndex = RandomInt( 1, nNumChapters );
